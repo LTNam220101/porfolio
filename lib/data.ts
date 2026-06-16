@@ -10,7 +10,7 @@ export const data: PortfolioData = {
   },
 
   stats: [
-    { label: { en: "PROJECTS SHIPPED", vi: "DỰ ÁN ĐÃ SHIP" }, value: "3", delta: { en: "2 games · 1 web tool", vi: "2 game · 1 web tool" } },
+    { label: { en: "PROJECTS SHIPPED", vi: "DỰ ÁN ĐÃ SHIP" }, value: "4", delta: { en: "3 games · 1 web tool", vi: "3 game · 1 web tool" } },
     { label: { en: "PRIMARY STACK", vi: "STACK CHÍNH" }, value: "Unity", delta: { en: "+ React, JavaScript", vi: "+ React, JavaScript" } },
     { label: { en: "DOMAINS", vi: "LĨNH VỰC" }, value: "2", delta: { en: "Games · Web tools", vi: "Game · Web tools" } },
     { label: { en: "AVAILABILITY", vi: "TÌNH TRẠNG" }, value: { en: "Open", vi: "Mở" }, delta: { en: "Reach out anytime", vi: "Liên hệ bất cứ lúc nào" }, tone: "good" },
@@ -40,13 +40,20 @@ export const data: PortfolioData = {
       stack: ["Unity", "C#"],
       year: "2024",
       summary: {
-        en: "An endless-run car chase. You play a driver fleeing the police across a map that re-generates every run. Tuned for easy pickup, friendly first-time feel, and a creative layout each playthrough.",
-        vi: "Game endless-run kiểu rượt đuổi. Bạn nhập vai tài xế đang chạy trốn cảnh sát trên một bản đồ được sinh lại mỗi lần chơi. Tinh chỉnh để pickup dễ, lần chơi đầu thân thiện, layout sáng tạo mỗi lượt.",
+        en: "Endless driving arcade set in a procedurally generated forest. You're a driver fleeing an ever-growing police chase — drift between trees, use the environment to your advantage, and survive as long as you can. One perfect drift saves you; one mistake ends your run.",
+        vi: "Arcade lái xe endless trên khu rừng ngẫu nhiên mỗi lần chơi. Bạn nhập vai tài xế chạy trốn cuộc truy đuổi của cảnh sát ngày càng khốc liệt — drift qua cây cối, tận dụng môi trường để khiến xe cảnh sát tự va chạm, và kéo dài thời gian sinh tồn. Một cú drift hoàn hảo có thể cứu bạn; một sai lầm nhỏ là kết thúc hành trình.",
       },
       link: "https://namlt194126.itch.io/driftgame",
       linkLabel: "itch.io/driftgame",
-      cover: null, // ← drop e.g. "/okap-cover.png" in /public and set it here
+      cover: null,
       tag: "GAME",
+      media: [
+        { type: "image", src: "/drift.jpeg" },
+        { type: "vimeo", src: "https://vimeo.com/1200111259?share=copy&fl=sv&fe=ci" },
+        { type: "vimeo", src: "https://vimeo.com/1200111260?share=copy&fl=sv&fe=ci" },
+        { type: "vimeo", src: "https://vimeo.com/1200111261?share=copy&fl=sv&fe=ci" },
+        { type: "vimeo", src: "https://vimeo.com/1200111258?share=copy&fl=sv&fe=ci" },
+      ],
     },
     {
       id: "malware",
@@ -57,14 +64,42 @@ export const data: PortfolioData = {
       stack: ["Unity", "C#"],
       year: "2024",
       summary: {
-        en: "A survival arena set inside a network. You pilot a binary-glowing core through waves of spiked viruses — move to dodge, auto-fire to clean them out. Speed and density ramp the longer you survive.",
-        vi: "Arena survival diễn ra bên trong một mạng dữ liệu. Bạn điều khiển một lõi binary phát sáng, né các đợt virus có gai — di chuyển để né, tự động bắn để diệt. Tốc độ và mật độ tăng dần theo thời gian sống sót.",
+        en: "Roguelite survival inside a corrupted computer network. You're a Data Packet fighting endless waves of malware — viruses, ransomware, massive bosses. Collect Data Fragments, level up, and build unique combos of security tools. Procedurally generated upgrades make every run different.",
+        vi: "Roguelite survival trong mạng máy tính bị nhiễm mã độc. Bạn là một Data Packet chiến đấu chống lại các đợt malware không hồi kết — từ virus thông thường đến ransomware và boss khổng lồ. Thu thập Data Fragment, lên cấp, và xây dựng combo công cụ bảo mật độc đáo. Upgrade ngẫu nhiên mỗi run, không lần nào giống lần nào.",
       },
-      link: null,
-      linkLabel: { en: "Demo on request", vi: "Demo theo yêu cầu" },
+      link: "https://namlt194126.itch.io/malwaresuvivor",
+      linkLabel: "itch.io/malwaresuvivor",
       cover: "/malware-wide.png",
       coverPortrait: "/malware-cover.png",
       tag: "GAME",
+      media: [
+        { type: "image", src: "/malware-wide.png" },
+        { type: "image", src: "/malware-cover.png" },
+        { type: "vimeo", src: "https://vimeo.com/1200153620?share=copy&fl=sv&fe=ci" },
+        { type: "vimeo", src: "https://vimeo.com/1200153621?share=copy&fl=sv&fe=ci" },
+        { type: "vimeo", src: "https://vimeo.com/1200153622?share=copy&fl=sv&fe=ci" },
+      ],
+    },
+    {
+      id: "climb",
+      title: "Climb",
+      sub: { en: "Physics-based climbing", vi: "Game leo trèo vật lý" },
+      status: { en: "LIVE", vi: "ĐÃ RA MẮT" },
+      role: { en: "Solo · Dev / Design", vi: "Solo · Dev / Design" },
+      stack: ["Unity", "C#"],
+      year: "2024",
+      summary: {
+        en: "Physics-based climbing game on a procedurally generated wall. Carefully place each hand and foot, keep your balance, and find the best route to the top. Every wall is different — race to the summit and beat your personal best.",
+        vi: "Game leo trèo dựa trên vật lý với bức tường được tạo ngẫu nhiên mỗi lần chơi. Đặt từng tay và chân cẩn thận, giữ thăng bằng, và tìm đường lên đỉnh. Mỗi lần leo là một thử thách mới — lên đỉnh nhanh nhất và phá kỷ lục cá nhân.",
+      },
+      link: "https://namlt194126.itch.io/climb",
+      linkLabel: "itch.io/climb",
+      cover: null,
+      tag: "GAME",
+      media: [
+        { type: "image", src: "/climb.jpeg" },
+        { type: "vimeo", src: "https://vimeo.com/1200165182?share=copy&fl=sv&fe=ci" },
+      ],
     },
     {
       id: "tflext",
@@ -76,7 +111,7 @@ export const data: PortfolioData = {
       year: "2025",
       summary: {
         en: "A lookup tool that solves for the optimal team build given the units and traits you want to play. Pick what you want on the board, get the most efficient comp that fits.",
-        vi: "Công cụ tra cứu giải bài toán build đội hình tối ưu, với input là ấn và tướng bạn muốn chơi. Bạn chọn cái muốn có trên bàn, tool trả về đội hình hiệu quả nhất.",
+        vi: "Công cụ tra cứu hỗ trợ build đội hình tối ưu, với đầu vào là ấn và tướng bạn muốn có trong đội hình, tool trả về đội hình hiệu quả nhất.",
       },
       link: "https://tflext.gnoulman.com/",
       linkLabel: "tflext.gnoulman.com",
@@ -101,6 +136,17 @@ export const data: PortfolioData = {
 
   experience: [
     {
+      type: "project",
+      period: "2024 — Present",
+      role: { en: "Solo Developer — Games & Web Tools", vi: "Solo Developer — Game & Web Tool" },
+      org: { en: "Independent", vi: "Độc lập" },
+      desc: {
+        en: "Designed and shipped 3 Unity games and 1 React web tool end-to-end — game design, code, level layout, and polish. Published on itch.io and the web.",
+        vi: "Thiết kế và ship 3 game Unity cùng 1 web tool React từ A đến Z — game design, code, level layout và polish. Phát hành trên itch.io và web.",
+      },
+      tags: ["Unity", "C#", "React", "Game Design"],
+    },
+    {
       type: "work",
       period: "May 2025 — Present",
       role: { en: "Frontend Engineer", vi: "Frontend Engineer" },
@@ -110,17 +156,6 @@ export const data: PortfolioData = {
         vi: "Xây dựng ứng dụng ReactJS quy mô lớn với tính năng realtime qua WebSocket, hỗ trợ hàng trăm nghìn người dùng đồng thời. Phát triển công cụ nội bộ (short-link system, staff center) tối ưu quy trình nhóm. Dẫn dắt frontend initiatives, review code và mentor junior developers.",
       },
       tags: ["React", "TypeScript", "WebSocket", "Next.js"],
-    },
-    {
-      type: "project",
-      period: "2025",
-      role: { en: "Ban Pick Tools · Retention Platforms", vi: "Ban Pick Tools · Retention Platforms" },
-      org: { en: "Garena", vi: "Garena" },
-      desc: {
-        en: "Built interactive ban/pick tools for Arena of Valor, Free Fire, and FCO — systematized tournament workflows, cutting stream ops prep time by 40%. Nominated Innovation of the Year 2025. Built event-driven retention platforms integrated into game ecosystems; Seagames Profest reached 600,000 peak concurrent users.",
-        vi: "Xây dựng công cụ ban/pick tương tác cho Liên Quân, Free Fire và FCO — chuẩn hóa quy trình giải đấu, giảm 40% thời gian chuẩn bị vận hành stream. Được đề cử Innovation of the Year 2025. Xây dựng các nền tảng retention tích hợp hệ sinh thái game; Seagames Profest đạt 600,000 người dùng đồng thời.",
-      },
-      tags: ["Game Ecosystem", "Real-time UI", "Tournament Tools"],
     },
     {
       type: "work",

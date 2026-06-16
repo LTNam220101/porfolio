@@ -2,19 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { data } from "@/lib/data";
-import { useSettings, ACCENTS } from "@/components/SettingsContext";
-
-const LINKS = [
-  { id: "hero",       en: "Home",       vi: "Trang chủ" },
-  { id: "highlight",  en: "Highlights", vi: "Nổi bật" },
-  { id: "about",      en: "About",      vi: "Giới thiệu" },
-  { id: "projects",   en: "Projects",   vi: "Dự án" },
-  { id: "experience", en: "Experience", vi: "Kinh nghiệm" },
-  { id: "contact",    en: "Contact",    vi: "Liên hệ" },
-] as const;
+import { UI } from "@/lib/lang";
+import { useSettings } from "@/components/SettingsContext";
 
 export default function Nav() {
-  const { lang, setLang, theme, setTheme, accent, setAccent } = useSettings();
+  const { lang, T, setLang, theme, setTheme } = useSettings();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("hero");
 
@@ -22,7 +14,7 @@ export default function Nav() {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
       let cur = "hero";
-      for (const l of LINKS) {
+      for (const l of UI.nav.links) {
         const el = document.getElementById(l.id);
         if (el && el.getBoundingClientRect().top <= 140) cur = l.id;
       }
@@ -41,9 +33,9 @@ export default function Nav() {
       </a>
 
       <div className="pf-navlinks">
-        {LINKS.map((l) => (
+        {UI.nav.links.map((l) => (
           <a key={l.id} href={"#" + l.id} className={"pf-navlink" + (active === l.id ? " active" : "")}>
-            {lang === "vi" ? l.vi : l.en}
+            {T(l.label)}
           </a>
         ))}
       </div>
@@ -76,7 +68,7 @@ export default function Nav() {
         </button>
 
         <a className="pf-cv-btn" href={data.cvUrl} target="_blank" rel="noreferrer">
-          {lang === "vi" ? "Xem CV" : "View CV"}
+          {T(UI.nav.viewCV)}
         </a>
       </div>
     </nav>

@@ -2,47 +2,48 @@
 
 import { useState } from "react";
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
-import type { Lang } from "@/lib/types";
 
 export default function Contact() {
-  const { lang } = useSettings();
+  const { T } = useSettings();
 
   return (
     <section id="contact" className="pf-section">
       <div className="pf-wrap">
         <div className="pf-section-head">
           <div>
-            <span className="pf-kicker">{lang === "vi" ? "Liên hệ" : "Contact"}</span>
+            <span className="pf-kicker">{T(UI.contact.kicker)}</span>
           </div>
-          <span className="pf-section-no">05 — {lang === "vi" ? "LIÊN HỆ" : "CONTACT"}</span>
+          <span className="pf-section-no">05 — {T(UI.contact.sectionNo)}</span>
         </div>
 
         <div className="pf-contact">
           <div>
             <h2 className="pf-contact-lead" style={{ whiteSpace: "pre-line" }}>
-              {lang === "vi" ? "Cùng làm\nđiều gì đó." : "Let's build\nsomething."}
+              {T(UI.contact.heading)}
             </h2>
             <div className="pf-contact-links">
               {data.contact.map((c, i) => (
                 <a key={i} href={c.href} target="_blank" rel="noreferrer" className="pf-contact-row">
                   <span className="pf-contact-kind">{c.kind}</span>
                   <span className="pf-contact-val">{c.value}</span>
-                  {c.placeholder && <span className="pf-tbc">{lang === "vi" ? "Cần điền" : "TBC"}</span>}
+                  {c.placeholder && <span className="pf-tbc">{T(UI.contact.tbc)}</span>}
                   <span className="pf-contact-arrow">↗</span>
                 </a>
               ))}
             </div>
           </div>
 
-          <ContactForm lang={lang} />
+          <ContactForm />
         </div>
       </div>
     </section>
   );
 }
 
-function ContactForm({ lang }: { lang: Lang }) {
+function ContactForm() {
+  const { T } = useSettings();
   const [sent, setSent] = useState(false);
   const [vals, setVals] = useState({ name: "", email: "", message: "" });
 
@@ -59,10 +60,10 @@ function ContactForm({ lang }: { lang: Lang }) {
   return (
     <form className="pf-form" onSubmit={submit}>
       <div className="pf-field">
-        <label className="pf-label">{lang === "vi" ? "Tên" : "Name"}</label>
+        <label className="pf-label">{T(UI.contact.formName)}</label>
         <input className="pf-input" value={vals.name}
           onChange={(e) => setVals({ ...vals, name: e.target.value })}
-          placeholder={lang === "vi" ? "Tên của bạn" : "Your name"} required />
+          placeholder={T(UI.contact.formNamePh)} required />
       </div>
       <div className="pf-field">
         <label className="pf-label">Email</label>
@@ -71,16 +72,16 @@ function ContactForm({ lang }: { lang: Lang }) {
           placeholder="[email protected]" required />
       </div>
       <div className="pf-field">
-        <label className="pf-label">{lang === "vi" ? "Lời nhắn" : "Message"}</label>
+        <label className="pf-label">{T(UI.contact.formMsg)}</label>
         <textarea className="pf-textarea" value={vals.message}
           onChange={(e) => setVals({ ...vals, message: e.target.value })}
-          placeholder={lang === "vi" ? "Viết gì đó..." : "Write something..."} required />
+          placeholder={T(UI.contact.formMsgPh)} required />
       </div>
       <button type="submit" className="pf-btn pf-btn-primary" style={{ justifyContent: "center" }}>
-        {sent ? (lang === "vi" ? "Đang mở email..." : "Opening email...") : (lang === "vi" ? "Gửi lời nhắn" : "Send message")} →
+        {sent ? T(UI.contact.formOpening) : T(UI.contact.formSend)} →
       </button>
       <div className="pf-form-note">
-        {lang === "vi" ? "Form mở app email của bạn — chưa kết nối backend." : "Form opens your email app — no backend wired yet."}
+        {T(UI.contact.formNote)}
       </div>
     </form>
   );

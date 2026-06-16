@@ -1,10 +1,11 @@
 "use client";
 
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
 
 export default function Hero() {
-  const { lang, T } = useSettings();
+  const { T } = useSettings();
 
   return (
     <header id="hero" className="pf-hero">
@@ -20,13 +21,7 @@ export default function Hero() {
         <p className="pf-hero-role">{T(data.identity.role)}</p>
 
         <div className="pf-hero-grid">
-          <p className="pf-hero-tagline">
-            {lang === "vi" ? (
-              <>Tôi thiết kế và xây dựng <b>game</b> cùng <b>web tool</b> từ A đến Z — từ prototype đầu tiên đến bản phát hành công khai.</>
-            ) : (
-              <>I design and build <b>games</b> and <b>web tools</b> end-to-end — from the first prototype to the public release.</>
-            )}
-          </p>
+          <p className="pf-hero-tagline" dangerouslySetInnerHTML={{ __html: T(UI.hero.tagline) }} />
 
           <div className="pf-hero-stats">
             {data.stats.slice(0, 3).map((s, i) => (
@@ -39,13 +34,13 @@ export default function Hero() {
         </div>
 
         <div className="pf-hero-cta">
-          <a className="pf-btn pf-btn-primary" href="#projects">{lang === "vi" ? "Xem dự án" : "View work"} →</a>
-          <a className="pf-btn" href="#contact">{lang === "vi" ? "Liên hệ" : "Get in touch"}</a>
+          <a className="pf-btn pf-btn-primary" href="#projects">{T(UI.hero.viewWork)} →</a>
+          <a className="pf-btn" href="#contact">{T(UI.hero.getInTouch)}</a>
         </div>
 
         <div className="pf-scrollcue">
           <span className="pf-scrollcue-line" />
-          {lang === "vi" ? "Cuộn để khám phá" : "Scroll to explore"}
+          {T(UI.hero.scrollToExplore)}
         </div>
       </div>
     </header>

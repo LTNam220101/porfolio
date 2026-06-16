@@ -1,0 +1,282 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - link "Nam . LT" [ref=e4] [cursor=pointer]:
+        - /url: "#hero"
+        - text: Nam
+        - generic [ref=e6]: .
+        - text: LT
+      - generic [ref=e7]:
+        - link "Home" [ref=e8] [cursor=pointer]:
+          - /url: "#hero"
+        - link "Highlights" [ref=e9] [cursor=pointer]:
+          - /url: "#highlight"
+        - link "About" [ref=e10] [cursor=pointer]:
+          - /url: "#about"
+        - link "Projects" [ref=e11] [cursor=pointer]:
+          - /url: "#projects"
+        - link "Experience" [ref=e12] [cursor=pointer]:
+          - /url: "#experience"
+        - link "Contact" [ref=e13] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - button "EN" [ref=e16] [cursor=pointer]
+          - button "VN" [ref=e17] [cursor=pointer]
+        - button "☀" [ref=e18] [cursor=pointer]
+        - link "View CV" [ref=e19] [cursor=pointer]:
+          - /url: https://drive.google.com/file/d/11a7WAYOQjMpMjO3CgTPaiAIYL2Ja1L7C/view?usp=drive_link
+    - banner [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]: Open to opportunities · Vietnam
+        - heading "Nam.LuongThai" [level=1] [ref=e24]
+        - paragraph [ref=e25]: Software Engineer & Game Developer
+        - generic [ref=e26]:
+          - paragraph [ref=e27]: I design and build games and web tools end-to-end — from the first prototype to the public release.
+          - generic [ref=e28]:
+            - generic [ref=e29]:
+              - generic [ref=e30]: "4"
+              - generic [ref=e31]: PROJECTS SHIPPED
+            - generic [ref=e32]:
+              - generic [ref=e33]: Unity
+              - generic [ref=e34]: PRIMARY STACK
+            - generic [ref=e35]:
+              - generic [ref=e36]: "2"
+              - generic [ref=e37]: DOMAINS
+        - generic [ref=e38]:
+          - link "View work →" [ref=e39] [cursor=pointer]:
+            - /url: "#projects"
+          - link "Get in touch" [ref=e40] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e41]: Scroll to explore
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]: Featured
+          - heading "Featured project" [level=2] [ref=e48]
+        - generic [ref=e49]: 01 — HIGHLIGHT
+      - generic [ref=e50]:
+        - generic [ref=e51] [cursor=pointer]:
+          - img "Malware" [ref=e52]
+          - generic [ref=e54]: ▶ Open preview
+        - generic [ref=e55]:
+          - generic [ref=e56]: GAME · 2024
+          - heading "Malware" [level=3] [ref=e57]
+          - paragraph [ref=e58]: Roguelite survival inside a corrupted computer network. You're a Data Packet fighting endless waves of malware — viruses, ransomware, massive bosses. Collect Data Fragments, level up, and build unique combos of security tools. Procedurally generated upgrades make every run different.
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - generic [ref=e61]: Role
+              - generic [ref=e62]: Solo · Dev / Design
+            - generic [ref=e63]:
+              - generic [ref=e64]: Stack
+              - generic [ref=e65]: Unity · C#
+          - generic [ref=e66]:
+            - button "Live preview ▶" [ref=e67] [cursor=pointer]
+            - link "itch.io/malwaresuvivor ↗" [ref=e68] [cursor=pointer]:
+              - /url: https://namlt194126.itch.io/malwaresuvivor
+    - generic [ref=e70]:
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - generic [ref=e73]: About
+          - heading "The maker behind the work" [level=2] [ref=e74]
+        - generic [ref=e75]: 02 — ABOUT
+      - generic [ref=e76]:
+        - paragraph [ref=e77]: Solo maker. I build things that are small, scrappy & complete — then put them out.
+        - generic [ref=e78]:
+          - paragraph [ref=e79]: Engineer and game maker. I build small, scrappy things end-to-end — design, code, level layout, polish — and ship them to the public. Comfortable across Unity (C#) for games and React/JavaScript for the web. Curious about systems that turn rules into play, and tools that make decisions faster.
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - generic [ref=e82]: Unity
+              - generic [ref=e84]: Games
+            - generic [ref=e85]:
+              - generic [ref=e86]: C#
+              - generic [ref=e88]: Games
+            - generic [ref=e89]:
+              - generic [ref=e90]: React
+              - generic [ref=e92]: Web
+            - generic [ref=e93]:
+              - generic [ref=e94]: JavaScript
+              - generic [ref=e96]: Web
+            - generic [ref=e97]:
+              - generic [ref=e98]: Level Design
+              - generic [ref=e100]: Games
+            - generic [ref=e101]:
+              - generic [ref=e102]: Game Design
+              - generic [ref=e104]: Games
+    - generic [ref=e106]:
+      - generic [ref=e107]:
+        - generic [ref=e108]:
+          - generic [ref=e109]: Selected work
+          - heading "Three shipped projects" [level=2] [ref=e110]
+        - generic [ref=e111]: 03 — PROJECTS
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - generic [ref=e114]: "01"
+          - generic [ref=e115]:
+            - generic [ref=e116]:
+              - generic [ref=e117]: GAME
+              - generic [ref=e118]: "2024"
+            - generic [ref=e119]: Okap Forever
+            - generic [ref=e120]: Endless car-chase runner
+            - generic [ref=e121]:
+              - generic [ref=e122]: Unity
+              - generic [ref=e123]: C#
+          - generic [ref=e124]: Endless driving arcade set in a procedurally generated forest. You're a driver fleeing an ever-growing police chase — drift between trees, use the environment to your advantage, and survive as long as you can. One perfect drift saves you; one mistake ends your run.
+          - generic [ref=e125]:
+            - button "Preview" [ref=e126] [cursor=pointer]
+            - link "itch.io/driftgame ↗" [ref=e127] [cursor=pointer]:
+              - /url: https://namlt194126.itch.io/driftgame
+        - generic [ref=e128]:
+          - generic [ref=e129]: "02"
+          - generic [ref=e130]:
+            - generic [ref=e131]:
+              - generic [ref=e132]: GAME
+              - generic [ref=e133]: "2024"
+            - generic [ref=e134]: Malware
+            - generic [ref=e135]: Cyberspace virus survival
+            - generic [ref=e136]:
+              - generic [ref=e137]: Unity
+              - generic [ref=e138]: C#
+          - generic [ref=e139]: Roguelite survival inside a corrupted computer network. You're a Data Packet fighting endless waves of malware — viruses, ransomware, massive bosses. Collect Data Fragments, level up, and build unique combos of security tools. Procedurally generated upgrades make every run different.
+          - generic [ref=e140]:
+            - button "Preview" [ref=e141] [cursor=pointer]
+            - link "itch.io/malwaresuvivor ↗" [ref=e142] [cursor=pointer]:
+              - /url: https://namlt194126.itch.io/malwaresuvivor
+        - generic [ref=e143]:
+          - generic [ref=e144]: "03"
+          - generic [ref=e145]:
+            - generic [ref=e146]:
+              - generic [ref=e147]: GAME
+              - generic [ref=e148]: "2024"
+            - generic [ref=e149]: Climb
+            - generic [ref=e150]: Physics-based climbing
+            - generic [ref=e151]:
+              - generic [ref=e152]: Unity
+              - generic [ref=e153]: C#
+          - generic [ref=e154]: Physics-based climbing game on a procedurally generated wall. Carefully place each hand and foot, keep your balance, and find the best route to the top. Every wall is different — race to the summit and beat your personal best.
+          - generic [ref=e155]:
+            - button "Preview" [ref=e156] [cursor=pointer]
+            - link "itch.io/climb ↗" [ref=e157] [cursor=pointer]:
+              - /url: https://namlt194126.itch.io/climb
+        - generic [ref=e158]:
+          - generic [ref=e159]: "04"
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - generic [ref=e162]: WEB
+              - generic [ref=e163]: "2025"
+            - generic [ref=e164]: TFLext
+            - generic [ref=e165]: Team-comp optimizer
+            - generic [ref=e166]:
+              - generic [ref=e167]: React
+              - generic [ref=e168]: JavaScript
+          - generic [ref=e169]: A lookup tool that solves for the optimal team build given the units and traits you want to play. Pick what you want on the board, get the most efficient comp that fits.
+          - generic [ref=e170]:
+            - button "Preview" [ref=e171] [cursor=pointer]
+            - link "tflext.gnoulman.com ↗" [ref=e172] [cursor=pointer]:
+              - /url: https://tflext.gnoulman.com/
+    - generic [ref=e174]:
+      - generic [ref=e175]:
+        - generic [ref=e176]:
+          - generic [ref=e177]: Journey
+          - heading "Experience & education" [level=2] [ref=e178]
+        - generic [ref=e179]: 04 — EXPERIENCE
+      - generic [ref=e180]:
+        - generic [ref=e181]:
+          - generic [ref=e182]:
+            - text: May 2025 — Present
+            - generic [ref=e183]: Work
+          - generic [ref=e184]:
+            - heading "Frontend Engineer" [level=3] [ref=e185]
+            - generic [ref=e186]: Garena
+            - paragraph [ref=e187]: Building large-scale ReactJS apps with real-time WebSocket features supporting hundreds of thousands of concurrent users. Developed internal tools (short-link system, staff center) that streamlined team workflows. Led frontend initiatives, performed code reviews, and mentored junior developers.
+            - generic [ref=e188]:
+              - generic [ref=e189]: React
+              - generic [ref=e190]: TypeScript
+              - generic [ref=e191]: WebSocket
+              - generic [ref=e192]: Next.js
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - text: Jul 2023 — Apr 2025
+            - generic [ref=e195]: Work
+          - generic [ref=e196]:
+            - heading "Frontend Engineer" [level=3] [ref=e197]
+            - generic [ref=e198]: One Mount Group
+            - paragraph [ref=e199]: Built scalable web apps with ReactJS and TypeScript. Integrated Plasmic.io, enabling non-technical teams to launch campaigns 3× faster and reducing engineering workload by 40%. Optimized performance, cutting page load time by 30%. Improved CI pipeline from 30 min → 15 min.
+            - generic [ref=e200]:
+              - generic [ref=e201]: React
+              - generic [ref=e202]: TypeScript
+              - generic [ref=e203]: Zustand
+              - generic [ref=e204]: Plasmic.io
+              - generic [ref=e205]: Performance
+        - generic [ref=e206]:
+          - generic [ref=e207]:
+            - text: Apr 2022 — Sep 2022
+            - generic [ref=e208]: Work
+          - generic [ref=e209]:
+            - heading "Frontend Intern" [level=3] [ref=e210]
+            - generic [ref=e211]: Mirae Asset
+            - paragraph [ref=e212]: Developed reusable React components for real-time financial dashboards. Improved accessibility and cross-device compatibility.
+            - generic [ref=e213]:
+              - generic [ref=e214]: React
+              - generic [ref=e215]: Financial Dashboard
+        - generic [ref=e216]:
+          - generic [ref=e217]:
+            - text: Sep 2019 — Sep 2024
+            - generic [ref=e218]: Education
+          - generic [ref=e219]:
+            - heading "Bachelor of Engineering in Computer Science" [level=3] [ref=e220]
+            - generic [ref=e221]: Hanoi University of Science and Technology
+            - paragraph [ref=e222]: "GPA: 3.49. Volunteer at VIT - HUST. Yody Hackathon 2022 — built an omnichannel e-commerce system."
+            - generic [ref=e223]:
+              - generic [ref=e224]: Computer Science
+              - generic [ref=e225]: GPA 3.49
+    - generic [ref=e227]:
+      - generic [ref=e228]:
+        - generic [ref=e230]: Contact
+        - generic [ref=e231]: 05 — CONTACT
+      - generic [ref=e232]:
+        - generic [ref=e233]:
+          - heading "Let's build something." [level=2] [ref=e234]
+          - generic [ref=e235]:
+            - link "Email [email protected] TBC ↗" [ref=e236] [cursor=pointer]:
+              - /url: mailto:namluong220101@gmail.com
+              - generic [ref=e237]: Email
+              - generic [ref=e238]: "[email protected]"
+              - generic [ref=e239]: TBC
+              - generic [ref=e240]: ↗
+            - link "GitHub github.com/namluongthai TBC ↗" [ref=e241] [cursor=pointer]:
+              - /url: https://github.com/LTNam220101
+              - generic [ref=e242]: GitHub
+              - generic [ref=e243]: github.com/namluongthai
+              - generic [ref=e244]: TBC
+              - generic [ref=e245]: ↗
+            - link "LinkedIn linkedin.com/in/namluongthai TBC ↗" [ref=e246] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/namluong220101/
+              - generic [ref=e247]: LinkedIn
+              - generic [ref=e248]: linkedin.com/in/namluongthai
+              - generic [ref=e249]: TBC
+              - generic [ref=e250]: ↗
+            - link "itch.io namlt194126.itch.io ↗" [ref=e251] [cursor=pointer]:
+              - /url: https://namlt194126.itch.io/
+              - generic [ref=e252]: itch.io
+              - generic [ref=e253]: namlt194126.itch.io
+              - generic [ref=e254]: ↗
+        - generic [ref=e255]:
+          - generic [ref=e256]:
+            - generic [ref=e257]: Name
+            - textbox "Your name" [ref=e258]
+          - generic [ref=e259]:
+            - generic [ref=e260]: Email
+            - textbox "[email protected]" [ref=e261]
+          - generic [ref=e262]:
+            - generic [ref=e263]: Message
+            - textbox "Write something..." [ref=e264]
+          - button "Send message →" [ref=e265] [cursor=pointer]
+          - generic [ref=e266]: Form opens your email app — no backend wired yet.
+    - contentinfo [ref=e267]:
+      - generic [ref=e268]:
+        - generic [ref=e269]: © 2026 Nam.LuongThai
+        - generic [ref=e270]: Designed & built by me
+        - link "Back to top ↑" [ref=e271] [cursor=pointer]:
+          - /url: "#hero"
+  - alert [ref=e272]

@@ -1,0 +1,82 @@
+<h2>Media Modal Layout</h2>
+<p class="subtitle">How should video + images be arranged when clicking "Preview"?</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:12px;border-radius:6px">
+      <div style="background:#111;border:1px solid #333;border-radius:4px;overflow:hidden">
+        <!-- Video hero -->
+        <div style="background:#1a1a2e;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center">
+            <div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid white;margin-left:3px"></div>
+          </div>
+          <div style="position:absolute;bottom:6px;right:8px;font-size:9px;color:#888">Vimeo</div>
+        </div>
+        <!-- Thumbnail strip -->
+        <div style="display:flex;gap:4px;padding:6px;background:#111">
+          <div style="flex:1;aspect-ratio:16/9;background:#1e1e2e;border-radius:3px;border:2px solid #7c3aed"></div>
+          <div style="flex:1;aspect-ratio:16/9;background:#1e1e2e;border-radius:3px;border:1px solid #333"></div>
+          <div style="flex:1;aspect-ratio:16/9;background:#1e1e2e;border-radius:3px;border:1px solid #333"></div>
+          <div style="flex:1;aspect-ratio:16/9;background:#1e1e2e;border-radius:3px;border:1px solid #333"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Video hero + thumbnail strip</h3>
+      <p>Vimeo player dominates the top. Image thumbnails below — click to swap into the main view. Video is always the focus.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:12px;border-radius:6px">
+      <div style="background:#111;border:1px solid #333;border-radius:4px;overflow:hidden">
+        <!-- Carousel with arrows -->
+        <div style="background:#1a1a2e;aspect-ratio:16/9;display:flex;align-items:center;justify-content:relative;position:relative">
+          <div style="position:absolute;left:8px;background:rgba(0,0,0,0.5);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px">‹</div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center">
+              <div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid white;margin-left:3px"></div>
+            </div>
+          </div>
+          <div style="position:absolute;right:8px;background:rgba(0,0,0,0.5);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px">›</div>
+          <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+            <div style="width:6px;height:6px;border-radius:50%;background:white"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3)"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3)"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3)"></div>
+          </div>
+        </div>
+        <div style="padding:6px 8px;background:#111;font-size:9px;color:#888;text-align:center">1 / 4 &nbsp;·&nbsp; Clip</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Carousel (prev / next)</h3>
+      <p>Video and images in one unified slider. Arrow navigation, dot indicators, counter label. Clean and minimal — single focus at a time.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:12px;border-radius:6px">
+      <div style="background:#111;border:1px solid #333;border-radius:4px;overflow:hidden;display:flex;gap:0">
+        <!-- Main view -->
+        <div style="flex:3;background:#1a1a2e;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center">
+            <div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid white;margin-left:3px"></div>
+          </div>
+        </div>
+        <!-- Sidebar grid -->
+        <div style="flex:1;background:#111;display:grid;grid-template-rows:repeat(3,1fr);gap:3px;padding:3px">
+          <div style="background:#1e1e2e;border-radius:2px;border:2px solid #7c3aed"></div>
+          <div style="background:#1e1e2e;border-radius:2px"></div>
+          <div style="background:#1e1e2e;border-radius:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Main view + side grid</h3>
+      <p>Large main viewer on the left, vertical thumbnail grid on the right. Good for many images; first item auto-selects. More complex layout.</p>
+    </div>
+  </div>
+
+</div>

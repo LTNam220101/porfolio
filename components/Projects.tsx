@@ -1,6 +1,7 @@
 "use client";
 
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
 import type { Project } from "@/lib/types";
 
@@ -9,19 +10,19 @@ interface ProjectsProps {
 }
 
 export default function Projects({ onPreview }: ProjectsProps) {
-  const { lang, T } = useSettings();
+  const { T } = useSettings();
 
   return (
     <section id="projects" className="pf-section">
       <div className="pf-wrap">
         <div className="pf-section-head">
           <div>
-            <span className="pf-kicker">{lang === "vi" ? "Dự án" : "Selected work"}</span>
+            <span className="pf-kicker">{T(UI.projects.kicker)}</span>
             <h2 className="pf-h2" style={{ whiteSpace: "pre-line" }}>
-              {lang === "vi" ? "Ba dự án\nđã ship" : "Three shipped\nprojects"}
+              {T(UI.projects.heading)}
             </h2>
           </div>
-          <span className="pf-section-no">03 — {lang === "vi" ? "DỰ ÁN" : "PROJECTS"}</span>
+          <span className="pf-section-no">03 — {T(UI.projects.sectionNo)}</span>
         </div>
 
         <div className="pf-projects">
@@ -44,7 +45,7 @@ export default function Projects({ onPreview }: ProjectsProps) {
                 <div className="pf-proj-desc">{T(p.summary)}</div>
                 <div className="pf-proj-actions">
                   <button className="pf-proj-btn pf-proj-btn-primary" onClick={() => onPreview(p)}>
-                    {lang === "vi" ? "Xem preview" : "Preview"}
+                    {T(UI.projects.preview)}
                   </button>
                   {p.link ? (
                     <a className="pf-proj-btn" href={p.link} target="_blank" rel="noreferrer">{linkLabel} ↗</a>

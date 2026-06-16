@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -14,7 +15,7 @@ import PreviewModal from "@/components/PreviewModal";
 import type { Project } from "@/lib/types";
 
 export default function Page() {
-  const { theme, lang } = useSettings();
+  const { theme, T } = useSettings();
   const [preview, setPreview] = useState<Project | null>(null);
 
   const featured = data.projects.find((p) => p.id === "malware") ?? data.projects[0];
@@ -34,8 +35,8 @@ export default function Page() {
       <footer className="pf-footer">
         <div className="pf-wrap pf-footer-inner">
           <span>© {new Date().getFullYear()} Nam.LuongThai</span>
-          <span>{lang === "vi" ? "Thiết kế & xây dựng bởi chính tôi" : "Designed & built by me"}</span>
-          <a href="#hero">{lang === "vi" ? "Lên đầu trang ↑" : "Back to top ↑"}</a>
+          <span>{T(UI.footer.builtBy)}</span>
+          <a href="#hero">{T(UI.footer.backToTop)}</a>
         </div>
       </footer>
 

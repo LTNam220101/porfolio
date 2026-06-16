@@ -1,32 +1,27 @@
 "use client";
 
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
 
 export default function About() {
-  const { lang, T } = useSettings();
+  const { T } = useSettings();
 
   return (
     <section id="about" className="pf-section">
       <div className="pf-wrap">
         <div className="pf-section-head">
           <div>
-            <span className="pf-kicker">{lang === "vi" ? "Giới thiệu" : "About"}</span>
+            <span className="pf-kicker">{T(UI.about.kicker)}</span>
             <h2 className="pf-h2" style={{ whiteSpace: "pre-line" }}>
-              {lang === "vi" ? "Người đứng sau\ncác sản phẩm" : "The maker\nbehind the work"}
+              {T(UI.about.heading)}
             </h2>
           </div>
-          <span className="pf-section-no">02 — {lang === "vi" ? "GIỚI THIỆU" : "ABOUT"}</span>
+          <span className="pf-section-no">02 — {T(UI.about.sectionNo)}</span>
         </div>
 
         <div className="pf-about">
-          <p className="pf-about-lead">
-            {lang === "vi" ? (
-              <>Solo maker. Tôi xây những thứ <span className="accent">nhỏ, scrappy và hoàn chỉnh</span> — rồi đưa lên public.</>
-            ) : (
-              <>Solo maker. I build things that are <span className="accent">small, scrappy &amp; complete</span> — then put them out.</>
-            )}
-          </p>
+          <p className="pf-about-lead" dangerouslySetInnerHTML={{ __html: T(UI.about.lead) }} />
 
           <div className="pf-about-body">
             <p>{T(data.about)}</p>

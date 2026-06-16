@@ -19,6 +19,10 @@ export interface Skill {
   domain: string;
 }
 
+export type MediaItem =
+  | { type: "vimeo"; src: string }
+  | { type: "image"; src: string };
+
 export interface Project {
   id: string;
   title: string;
@@ -33,6 +37,7 @@ export interface Project {
   cover: string | null;
   coverPortrait?: string;
   tag: string;
+  media?: MediaItem[];
 }
 
 export interface ContactItem {

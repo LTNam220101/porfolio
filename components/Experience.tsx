@@ -1,29 +1,23 @@
 "use client";
 
 import { data } from "@/lib/data";
+import { UI } from "@/lib/lang";
 import { useSettings } from "@/components/SettingsContext";
-import type { BilingualString, ExperienceType } from "@/lib/types";
-
-const TYPE_LABEL: Record<ExperienceType, BilingualString> = {
-  work:      { en: "Work",      vi: "Công việc" },
-  project:   { en: "Projects",  vi: "Dự án" },
-  education: { en: "Education", vi: "Học vấn" },
-};
 
 export default function Experience() {
-  const { lang, T } = useSettings();
+  const { T } = useSettings();
 
   return (
     <section id="experience" className="pf-section">
       <div className="pf-wrap">
         <div className="pf-section-head">
           <div>
-            <span className="pf-kicker">{lang === "vi" ? "Hành trình" : "Journey"}</span>
+            <span className="pf-kicker">{T(UI.experience.kicker)}</span>
             <h2 className="pf-h2" style={{ whiteSpace: "pre-line" }}>
-              {lang === "vi" ? "Kinh nghiệm\n& học vấn" : "Experience\n& education"}
+              {T(UI.experience.heading)}
             </h2>
           </div>
-          <span className="pf-section-no">04 — {lang === "vi" ? "KINH NGHIỆM" : "EXPERIENCE"}</span>
+          <span className="pf-section-no">04 — {T(UI.experience.sectionNo)}</span>
         </div>
 
         <div className="pf-timeline">
@@ -31,12 +25,12 @@ export default function Experience() {
             <div key={i} className={"pf-tl-item" + (e.placeholder ? " pf-tl-placeholder" : "")}>
               <div className="pf-tl-period">
                 {e.period}
-                <span className="pf-tl-type">{T(TYPE_LABEL[e.type])}</span>
+                <span className="pf-tl-type">{T(UI.experience.typeLabels[e.type])}</span>
               </div>
               <div className="pf-tl-content">
                 <h3 className="pf-tl-role">
                   {T(e.role)}
-                  {e.placeholder && <span className="pf-tbc">{lang === "vi" ? "Cần điền" : "To fill"}</span>}
+                  {e.placeholder && <span className="pf-tbc">{T(UI.experience.toFill)}</span>}
                 </h3>
                 <div className="pf-tl-org">{T(e.org)}</div>
                 <p className="pf-tl-desc">{T(e.desc)}</p>

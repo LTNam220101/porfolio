@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal Design</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; color: #e0e0e0; font-family: 'JetBrains Mono', monospace, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+
+  h2 { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
+  .subtitle { color: #666; font-size: 12px; margin-bottom: 24px; }
+
+  /* Modal shell */
+  .modal-shell {
+    width: 100%;
+    max-width: 900px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+  }
+
+  /* Top bar */
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #141414;
+    border-bottom: 1px solid #222;
+  }
+  .modal-dot { width: 7px; height: 7px; border-radius: 50%; background: #06b6d4; display: inline-block; margin-right: 4px; }
+  .modal-title { font-size: 12px; font-weight: 600; color: #e0e0e0; letter-spacing: 0.04em; flex: 1; }
+  .modal-btn {
+    font-size: 11px;
+    color: #888;
+    background: none;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+  .modal-btn.primary { color: #e0e0e0; }
+
+  /* Body */
+  .modal-body {
+    display: flex;
+    height: 440px;
+  }
+
+  /* Main viewer */
+  .main-viewer {
+    flex: 1;
+    background: #000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .main-viewer-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .vimeo-mock {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #0d1117 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .play-btn {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-arrow {
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 18px solid rgba(255,255,255,0.9);
+    margin-left: 4px;
+  }
+  .vimeo-label { font-size: 10px; color: #555; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Open live chip */
+  .live-chip {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 11px;
+    color: #ccc;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 110px;
+    background: #0d0d0d;
+    border-left: 1px solid #1e1e1e;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+  }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1a1a2e;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: border-color 0.15s;
+  }
+  .thumb.active { border-color: #06b6d4; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+  .thumb-play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4);
+  }
+  .thumb-play-arrow {
+    width: 0; height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 9px solid rgba(255,255,255,0.8);
+    margin-left: 2px;
+  }
+  .thumb-label {
+    position: absolute; bottom: 3px; left: 4px;
+    font-size: 8px; color: #888; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .thumb-img-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a2744, #2a1a44);
+  }
+
+  .note { margin-top: 20px; font-size: 11px; color: #555; text-align: center; max-width: 700px; line-height: 1.6; }
+  .note span { color: #888; }
+</style>
+</head>
+<body>
+
+<h2>Updated PreviewModal</h2>
+<p class="subtitle">Main viewer (left) + thumbnail sidebar (right). 9:16 / 16:9 toggle removed.</p>
+
+<div class="modal-shell">
+  <!-- Bar -->
+  <div class="modal-bar">
+    <div class="modal-title"><span class="modal-dot"></span>Malware</div>
+    <button class="modal-btn primary">↗ Open</button>
+    <button class="modal-btn">✕ Close</button>
+  </div>
+
+  <!-- Body -->
+  <div class="modal-body">
+    <!-- Main viewer — showing Vimeo (first item selected) -->
+    <div class="main-viewer">
+      <div class="vimeo-mock">
+        <div class="play-btn"><div class="play-arrow"></div></div>
+        <div class="vimeo-label">Vimeo · Gameplay Clip</div>
+      </div>
+      <div class="live-chip">▶ Play / open live — itch.io/malwaresuvivor</div>
+    </div>
+
+    <!-- Sidebar thumbnails -->
+    <div class="sidebar">
+      <!-- Thumb 1: video, active -->
+      <div class="thumb active">
+        <div class="thumb-img-bg"></div>
+        <div class="thumb-play"><div class="thumb-play-arrow"></div></div>
+        <div class="thumb-label">clip</div>
+      </div>
+      <!-- Thumb 2: image -->
+      <div class="thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1e1e3a,#0d1117)"></div>
+        <div class="thumb-label">img</div>
+      </div>
+      <!-- Thumb 3: image -->
+      <div class="thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2744,#0d1117)"></div>
+        <div class="thumb-label">img</div>
+      </div>
+      <!-- Thumb 4: image -->
+      <div class="thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a44,#1a0d17)"></div>
+        <div class="thumb-label">img</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="note">
+  <span>When a project has no media declared</span> → falls back to current behavior (cover image + play link).<br>
+  Clicking a thumbnail swaps the main view. Video thumbs show a play icon overlay.
+</p>
+
+</body>
+</html>
