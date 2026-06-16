@@ -24,7 +24,9 @@ export default function Experience() {
           {data.experience.map((e, i) => (
             <div key={i} className={"pf-tl-item" + (e.placeholder ? " pf-tl-placeholder" : "")}>
               <div className="pf-tl-period">
-                {e.period}
+                <div>
+                  {e.period}
+                </div>
                 <span className="pf-tl-type">{T(UI.experience.typeLabels[e.type])}</span>
               </div>
               <div className="pf-tl-content">

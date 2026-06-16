@@ -861,7 +861,7 @@ a { color: inherit; }
 .pf-media-main img {
   width: 100%; height: 100%;
   border: none; display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 .pf-media-sidebar {
   width: 114px;
